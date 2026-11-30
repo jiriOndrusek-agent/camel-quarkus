@@ -140,6 +140,18 @@ class RestTest {
     }
 
     @Test
+    public void jsonBindingWithJavaTimeUsesQuarkusObjectMapper() {
+        // The Quarkus ObjectMapper registers the java.time module and writes dates as ISO strings
+        RestAssured.given()
+                .get("/rest/pojo/binding/json/time")
+                .then()
+                .statusCode(200)
+                .contentType(ContentType.JSON)
+                .body("name", equalTo("Camel Quarkus"))
+                .body("date", equalTo("2026-11-30"));
+    }
+
+    @Test
     public void jsonBindingProducer() {
         Person respondPerson = RestAssured.given()
                 .queryParam("port", RestAssured.port)

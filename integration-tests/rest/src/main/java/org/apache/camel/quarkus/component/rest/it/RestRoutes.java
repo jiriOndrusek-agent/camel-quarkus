@@ -16,6 +16,7 @@
  */
 package org.apache.camel.quarkus.component.rest.it;
 
+import java.time.LocalDate;
 import java.util.Map;
 
 import jakarta.activation.DataHandler;
@@ -86,6 +87,11 @@ public class RestRoutes extends RouteBuilder {
                 .get("/binding/json/producer")
                 .to("direct:personJson")
 
+                .get("/pojo/binding/json/time")
+                .bindingMode(RestBindingMode.json)
+                .outType(Event.class)
+                .to("direct:event")
+
                 .post("/pojo/binding/xml")
                 .bindingMode(RestBindingMode.xml)
                 .type(Person.class)
@@ -125,6 +131,9 @@ public class RestRoutes extends RouteBuilder {
 
         from("direct:personJson")
                 .setBody().constant(PERSON_JSON);
+
+        from("direct:event")
+                .process(exchange -> exchange.getMessage().setBody(new Event("Camel Quarkus", LocalDate.of(2026, 11, 30))));
 
         from("direct:personXml")
                 .setBody().constant(PERSON_XML);
