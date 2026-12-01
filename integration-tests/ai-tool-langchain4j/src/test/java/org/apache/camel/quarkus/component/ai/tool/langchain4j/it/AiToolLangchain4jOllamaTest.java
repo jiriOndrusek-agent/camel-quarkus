@@ -70,6 +70,11 @@ class AiToolLangchain4jOllamaTest {
     public static class OllamaProfile implements QuarkusTestProfile {
         @Override
         public Map<String, String> getConfigOverrides() {
+            // Use an already running Ollama if LANGCHAIN4J_OLLAMA_BASE_URL is set, otherwise start it via dev services
+            String baseUrl = System.getenv("LANGCHAIN4J_OLLAMA_BASE_URL");
+            if (baseUrl != null && !baseUrl.isBlank()) {
+                return Map.of("quarkus.langchain4j.ollama.base-url", baseUrl);
+            }
             return Map.of(
                     "quarkus.devservices.enabled", "true",
                     "quarkus.langchain4j.devservices.enabled", "true");

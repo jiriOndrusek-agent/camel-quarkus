@@ -13,3 +13,18 @@ This requires Docker to be running.
 ----
 
 The first run may take longer as the Ollama container image and model are downloaded.
+
+=== Using an already running Ollama
+
+To skip the dev services container, start Ollama locally, pull the model and set `LANGCHAIN4J_OLLAMA_BASE_URL`:
+
+[source,shell]
+----
+ollama serve &
+ollama pull qwen3:1.7b
+# or in a container:
+# podman run -d --name ollama -p 11434:11434 docker.io/ollama/ollama
+# podman exec ollama ollama pull qwen3:1.7b
+export LANGCHAIN4J_OLLAMA_BASE_URL=http://localhost:11434
+./mvnw verify -f integration-tests/ai-tool-langchain4j -Pollama
+----
