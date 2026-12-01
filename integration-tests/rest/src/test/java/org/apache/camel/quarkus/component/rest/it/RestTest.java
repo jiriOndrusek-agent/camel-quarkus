@@ -140,6 +140,18 @@ class RestTest {
     }
 
     @Test
+    public void jsonBindingJavaTime() {
+        RestAssured.given()
+                .contentType(ContentType.JSON)
+                .body("{\"name\": \"release\", \"date\": \"2026-12-01\"}")
+                .post("/rest/pojo/binding/json/date")
+                .then()
+                .statusCode(200)
+                .body("name", is("release"))
+                .body("date", is("2026-12-02"));
+    }
+
+    @Test
     public void jsonBindingProducer() {
         Person respondPerson = RestAssured.given()
                 .queryParam("port", RestAssured.port)

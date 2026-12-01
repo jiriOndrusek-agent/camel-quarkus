@@ -37,7 +37,9 @@ public class RestRoutes extends RouteBuilder {
                 .enableCORS(true)
                 .corsAllowCredentials(true)
                 .corsHeaderProperty("Access-Control-Allow-Methods", "GET, POST")
-                .endpointProperty("fileNameExtWhitelist", "txt");
+                .endpointProperty("fileNameExtWhitelist", "txt")
+                .dataFormatProperty("moduleClassNames", "com.fasterxml.jackson.datatype.jsr310.JavaTimeModule")
+                .dataFormatProperty("disableFeatures", "WRITE_DATES_AS_TIMESTAMPS");
 
         rest("/rest")
                 .delete()
@@ -83,6 +85,12 @@ public class RestRoutes extends RouteBuilder {
                 .produces(MediaType.TEXT_PLAIN)
                 .to("seda:personString")
 
+                .post("/pojo/binding/json/date")
+                .bindingMode(RestBindingMode.json)
+                .type(Event.class)
+                .outType(Event.class)
+                .to("direct:nextDay")
+
                 .get("/binding/json/producer")
                 .to("direct:personJson")
 
@@ -122,6 +130,12 @@ public class RestRoutes extends RouteBuilder {
         from("seda:personString")
                 .setHeader(Exchange.CONTENT_TYPE, constant("text/plain"))
                 .setBody().simple("Name: ${body.firstName} ${body.lastName}, Age: ${body.age}");
+
+        from("direct:nextDay")
+                .process(exchange -> {
+                    Event event = exchange.getMessage().getBody(Event.class);
+                    event.setDate(event.getDate().plusDays(1));
+                });
 
         from("direct:personJson")
                 .setBody().constant(PERSON_JSON);
