@@ -1,0 +1,69 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.apache.camel.quarkus.component.langchain4j.agent.it.routeguardrail;
+
+import java.util.Map;
+
+import org.apache.camel.Exchange;
+import org.apache.camel.ProducerTemplate;
+
+/**
+ * Calls a guardrail route and reads its outcome. The contract: body = text to check, exchange properties = context,
+ * header {@code CamelAiGuardrailOutcome} = {@code rewrite|failure|fatal} (absent = success). The body is the new text
+ * only with {@code rewrite}. A route exception or an unknown outcome is fatal (fail closed).
+ */
+final class RouteGuardrailCall {
+    static final String OUTCOME = "CamelAiGuardrailOutcome";
+    static final String MESSAGE = "CamelAiGuardrailMessage";
+    static final String TYPE = "CamelAiGuardrailType";
+    static final String USER_MESSAGE = "CamelAiGuardrailUserMessage";
+
+    enum Kind {
+        SUCCESS,
+        REWRITE,
+        FAILURE,
+        FATAL
+    }
+
+    record Result(Kind kind, String text, Throwable cause) {
+    }
+
+    private RouteGuardrailCall() {
+    }
+
+    static Result call(ProducerTemplate template, String uri, String text, Map<String, Object> properties) {
+        Exchange answer = template.request(uri, exchange -> {
+            exchange.getMessage().setBody(text);
+            properties.forEach(exchange::setProperty);
+        });
+        if (answer.getException() != null) {
+            return new Result(Kind.FATAL, "Guardrail route " + uri + " failed", answer.getException());
+        }
+        String outcome = answer.getMessage().getHeader(OUTCOME, String.class);
+        String message = answer.getMessage().getHeader(MESSAGE, "Guardrail route " + uri + " rejected the text",
+                String.class);
+        if (outcome == null) {
+            return new Result(Kind.SUCCESS, null, null);
+        }
+        return switch (outcome) {
+        case "rewrite" -> new Result(Kind.REWRITE, answer.getMessage().getBody(String.class), null);
+        case "failure" -> new Result(Kind.FAILURE, message, null);
+        case "fatal" -> new Result(Kind.FATAL, message, null);
+        default -> new Result(Kind.FATAL, "Unknown guardrail outcome '" + outcome + "' from " + uri, null);
+        };
+    }
+}
