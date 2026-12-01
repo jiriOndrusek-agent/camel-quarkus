@@ -44,6 +44,9 @@ public class JacksonProcessor {
             items.add(ReflectiveClassBuildItem.builder("com.fasterxml.jackson.datatype.joda.JodaModule").build());
             items.add(ReflectiveClassBuildItem.builder("org.joda.time.DateTime").build());
         }
+        if (QuarkusClassLoader.isClassPresentAtRuntime("com.fasterxml.jackson.datatype.jsr310.JavaTimeModule")) {
+            items.add(ReflectiveClassBuildItem.builder("com.fasterxml.jackson.datatype.jsr310.JavaTimeModule").build());
+        }
         return items;
     }
 }
