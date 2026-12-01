@@ -5,8 +5,8 @@
 :linkattrs:
 :cq-artifact-id: camel-quarkus-mcp-server
 :cq-native-supported: true
-:cq-status: Preview
-:cq-status-deprecation: Preview
+:cq-status: Stable
+:cq-status-deprecation: Stable
 :cq-description: Expose ai-tool routes as MCP tools over streamable HTTP
 :cq-deprecated: false
 :cq-jvm-since: 3.39.0
@@ -120,7 +120,7 @@ quarkus.mcp.server.traffic-logging.text-limit = 200
 ----
 
 See the
-https://docs.quarkiverse.io/quarkus-mcp-server/dev/index.html#configuration-reference[quarkus-mcp-server configuration reference]
+https://docs.quarkiverse.io/quarkus-mcp-server/dev/reference-configuration.html[quarkus-mcp-server configuration reference]
 for the full list of `quarkus.mcp.server.*` properties (dev UI,
 authentication, guardrails, pagination, timeouts).
 
@@ -160,6 +160,23 @@ The tools are served over streamable HTTP only. The stdio transport, used
 by MCP clients that launch the server as a subprocess, is not supported by
 this extension.
 
+[id="extensions-mcp-server-usage-mcp-protocol-versions"]
+=== MCP protocol versions
+
+The quarkus-mcp-server extension serves two kinds of MCP clients on the same
+endpoint, and the Camel routes reach both without any Camel configuration:
+
+* clients of the protocol versions that open with an `initialize` handshake
+  (2025-11-25 and earlier) get a session, kept in memory by the application;
+* clients of protocol version 2026-07-28 have no session: each request carries
+  its protocol version and is served on its own, so such a client keeps working
+  when the application restarts, and any instance can answer its requests.
+  They are told about a changed tool list through a `subscriptions/listen`
+  request.
+
+Clients that open with `initialize` always get a session; serving them without
+one is not offered by this extension.
+
 [id="extensions-mcp-server-usage-mixing-with-quarkus-mcp-server-annotated-tools"]
 === Mixing with quarkus-mcp-server annotated tools
 
@@ -180,9 +197,17 @@ public class CalculatorTools {
 }
 ----
 
-is exposed alongside the `ai-tool` routes. Annotated tools are registered at
-build time; Camel tools are added and removed dynamically with the route
-lifecycle. Choose distinct tool names — MCP has a flat tool namespace.
+is exposed alongside the `ai-tool` routes. Quarkus AI tools annotated with @Tool
+are registered at build time; Quarkus AI tools registered via ToolManager are registered at runtime.
+Camel tools are added and removed dynamically with the route lifecycle.
+`quarkus.camel.mcp-server.tags` only selects `ai-tool` routes:
+The Quarkus AI tools registered by the application are always exposed.
+
+Choose distinct tool names — MCP has a flat tool namespace. When an `ai-tool`
+route asks for a name that a tool of the application already has, the
+application tool is kept and the `ai-tool` route is therefore not exposed via
+MCP. The route still starts and an `ERROR` is logged mentioning the name of the
+ignored `ai-tool`.
 
 [id="extensions-mcp-server-usage-dynamic-tools"]
 === Dynamic tools

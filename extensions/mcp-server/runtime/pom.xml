@@ -22,7 +22,7 @@
     <parent>
         <groupId>org.apache.camel.quarkus</groupId>
         <artifactId>camel-quarkus-mcp-server-parent</artifactId>
-        <version>3.40.1-SNAPSHOT</version>
+        <version>3.40.2-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
@@ -31,7 +31,7 @@
     <description>Expose ai-tool routes as MCP tools over streamable HTTP</description>
 
     <properties>
-        <quarkus.metadata.status>preview</quarkus.metadata.status>
+        <quarkus.metadata.status>stable</quarkus.metadata.status>
         <camel.quarkus.jvmSince>3.39.0</camel.quarkus.jvmSince>
         <camel.quarkus.nativeSince>3.39.0</camel.quarkus.nativeSince>
     </properties>

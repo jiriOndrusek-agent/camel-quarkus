@@ -33,6 +33,14 @@ class QuteTest {
     }
 
     @Test
+    public void quarkusEngineAutowired() {
+        RestAssured.get("/qute/engine")
+                .then()
+                .statusCode(200)
+                .body(is("true"));
+    }
+
+    @Test
     public void testInvalidTemplatePath() {
         RestAssured.get("/qute/template/invalid/path")
                 .then()
@@ -45,6 +53,14 @@ class QuteTest {
                 .body("Hello {body}")
                 .post("/qute/template")
                 .then()
+                .body(is("Hello World"));
+    }
+
+    @Test
+    public void testTemplateResourceUriFromHeader() {
+        RestAssured.get("/qute/template/resource/hello.txt")
+                .then()
+                .statusCode(200)
                 .body(is("Hello World"));
     }
 

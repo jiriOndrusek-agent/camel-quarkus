@@ -22,7 +22,7 @@
     <parent>
         <groupId>org.apache.camel.quarkus</groupId>
         <artifactId>camel-quarkus-flink-parent</artifactId>
-        <version>3.40.1-SNAPSHOT</version>
+        <version>3.40.2-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
@@ -61,6 +61,7 @@
                         <parentFirstArtifact>org.apache.flink:flink-clients</parentFirstArtifact>
                         <parentFirstArtifact>org.apache.flink:flink-connector-datagen</parentFirstArtifact>
                         <parentFirstArtifact>org.apache.flink:flink-core</parentFirstArtifact>
+                        <parentFirstArtifact>org.apache.flink:flink-core-api</parentFirstArtifact>
                         <parentFirstArtifact>org.apache.flink:flink-datastream</parentFirstArtifact>
                         <parentFirstArtifact>org.apache.flink:flink-datastream-api</parentFirstArtifact>
                         <parentFirstArtifact>org.apache.flink:flink-file-sink-common</parentFirstArtifact>
