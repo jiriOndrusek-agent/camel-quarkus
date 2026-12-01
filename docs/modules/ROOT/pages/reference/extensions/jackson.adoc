@@ -80,10 +80,36 @@ public class Routes extends RouteBuilder {
 }
 ----
 
-[id="extensions-jackson-usage-using-the-quarkus-jackson-objectmapper-with-jacksondataformat"]
-==== Using the Quarkus Jackson `ObjectMapper` with `JacksonDataFormat`
+[id="extensions-jackson-usage-using-an-objectmapper-cdi-bean-with-jacksondataformat"]
+==== Using an `ObjectMapper` CDI bean with `JacksonDataFormat`
 
-The Quarkus Jackson extension exposes an `ObjectMapper` CDI bean which can be discovered by the `JacksonDataFormat`.
+The `ObjectMapper` CDI bean of the Quarkus Jackson extension is a Jackson 3 (`tools.jackson`) mapper.
+`JacksonDataFormat` uses Jackson 2 (`com.fasterxml.jackson`) and cannot use it.
+For the same reason, a Quarkus `JsonMapperBuilderCustomizer` has no effect on `JacksonDataFormat`.
+Jackson 3 support is tracked in https://github.com/apache/camel-quarkus/issues/9356[#9356].
+
+To configure `JacksonDataFormat` with CDI, produce your own Jackson 2 `ObjectMapper` bean.
+It must be `@Unremovable` if nothing injects it.
+Discovery works only if exactly one Jackson 2 `ObjectMapper` bean is registered. With more than one, a plain default mapper is used.
+
+[source,java]
+----
+import com.fasterxml.jackson.databind.ObjectMapper;
+import io.quarkus.arc.Unremovable;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Produces;
+
+public class ObjectMapperProducer {
+    @Produces
+    @ApplicationScoped
+    @Unremovable
+    ObjectMapper objectMapper() {
+        return new ObjectMapper().registerModule(new CustomModule());
+    }
+}
+----
+
+`JacksonDataFormat` can discover the bean from the Camel registry.
 
 [source,java]
 ----
@@ -93,7 +119,7 @@ import org.apache.camel.component.jackson.JacksonDataFormat;
 public class Routes extends RouteBuilder {
     public void configure() {
         JacksonDataFormat dataFormat = new JacksonDataFormat();
-        // Make JacksonDataFormat discover the Quarkus Jackson `ObjectMapper` from the Camel registry
+        // Make JacksonDataFormat discover the ObjectMapper bean from the Camel registry
         dataFormat.setAutoDiscoverObjectMapper(true);
         // Use the dataFormat instance in a route definition
         from("direct:my-direct").marshal(dataFormat);
@@ -101,7 +127,8 @@ public class Routes extends RouteBuilder {
 }
 ----
 
-If you are using the JSON binding mode in the Camel REST DSL and want to use the Quarkus Jackson `ObjectMapper`, it can be achieved by setting `autoDiscoverObjectMapper=true`.
+If you are using the JSON binding mode in the Camel REST DSL, set `autoDiscoverObjectMapper=true`.
+As above, exactly one Jackson 2 `ObjectMapper` bean must be registered, otherwise a plain default mapper is used.
 
 In `application.properties`:
 
@@ -125,22 +152,7 @@ public class Routes extends RouteBuilder {
 }
 ----
 
-You can perform customizations on the Quarkus `ObjectMapper` with a `ObjectMapperCustomizer`.
-
-[source,java]
-----
-import com.fasterxml.jackson.databind.ObjectMapper;
-import io.quarkus.jackson.ObjectMapperCustomizer;
-
-@Singleton
-public class RegisterCustomModuleCustomizer implements ObjectMapperCustomizer {
-    public void customize(ObjectMapper mapper) {
-        mapper.registerModule(new CustomModule());
-    }
-}
-----
-
-It's also possible to `@Inject` the Quarkus `ObjectMapper` and pass it to the `JacksonDataFormat`.
+It's also possible to `@Inject` the `ObjectMapper` bean and pass it to the `JacksonDataFormat`.
 
 [source,java]
 ----
@@ -158,6 +170,53 @@ public class Routes extends RouteBuilder {
         dataFormat.setObjectMapper(mapper);
         // Use the dataFormat instance in a route definition
         from("direct:my-direct").marshal(dataFormat);
+    }
+}
+----
+
+[id="extensions-jackson-usage-java-time-types-with-the-rest-dsl-json-binding"]
+==== Java time types with the REST DSL JSON binding
+
+By default, the REST DSL JSON binding creates its own plain Jackson 2 `ObjectMapper`.
+`java.time` types such as `LocalDate` then fail unless a module for them is registered.
+Add the `com.fasterxml.jackson.datatype:jackson-datatype-jsr310` dependency and use one of the options below.
+
+[id="extensions-jackson-usage-register-javatimemodule-with-data-format-properties"]
+===== Register `JavaTimeModule` with data format properties
+
+[source,properties]
+----
+camel.rest.data-format-properties[moduleClassNames] = com.fasterxml.jackson.datatype.jsr310.JavaTimeModule
+# Optional: write dates as ISO strings instead of arrays such as [2026,12,1]
+camel.rest.data-format-properties[disableFeatures] = WRITE_DATES_AS_TIMESTAMPS
+----
+
+The same can be set via the Java DSL with `restConfiguration().dataFormatProperty(...)`. This works in JVM and native mode.
+
+[id="extensions-jackson-usage-use-your-own-objectmapper-bean"]
+===== Use your own `ObjectMapper` bean
+
+Produce a Jackson 2 `ObjectMapper` bean with `JavaTimeModule`, as described in <<extensions-jackson-usage-using-an-objectmapper-cdi-bean-with-jacksondataformat,Using an `ObjectMapper` CDI bean>>, and set `camel.rest.data-format-properties[autoDiscoverObjectMapper] = true`.
+Data format properties such as `disableFeatures` do not apply to a discovered mapper, so configure it fully in the producer.
+This works in JVM and native mode.
+
+[source,java]
+----
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import io.quarkus.arc.Unremovable;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Produces;
+
+public class ObjectMapperProducer {
+    @Produces
+    @ApplicationScoped
+    @Unremovable
+    ObjectMapper objectMapper() {
+        return new ObjectMapper()
+                .registerModule(new JavaTimeModule())
+                .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
     }
 }
 ----

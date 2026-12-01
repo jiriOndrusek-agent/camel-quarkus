@@ -208,3 +208,9 @@ In previous releases, a Quarkus TLS configuration with `quarkus.tls.<name>.trust
 These components now honor `trust-all`, and accept any server certificate. Review TLS configurations that set `trust-all=true` and are used by Camel components.
 
 The same components can now also use the key store and trust store of a bridged configuration, for example to present a client certificate.
+
+== Jackson extension uses Jackson 2, Quarkus uses Jackson 3
+
+The `ObjectMapper` CDI bean of the Quarkus Jackson extension is now a Jackson 3 (`tools.jackson`) mapper. The `camel-quarkus-jackson` extension still uses Jackson 2 (`com.fasterxml.jackson`), so `JacksonDataFormat` and `autoDiscoverObjectMapper` cannot use the Quarkus mapper, and `io.quarkus.jackson.ObjectMapperCustomizer` was replaced by `JsonMapperBuilderCustomizer`, which customizes the Jackson 3 mapper only.
+
+To bind `java.time` types such as `LocalDate` with the REST DSL JSON binding, register `JavaTimeModule` as described in the xref:reference/extensions/jackson.adoc#extensions-jackson-usage-java-time-types-with-the-rest-dsl-json-binding[Jackson extension documentation].
