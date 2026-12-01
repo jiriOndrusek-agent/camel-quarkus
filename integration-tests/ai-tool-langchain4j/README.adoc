@@ -21,6 +21,7 @@ To skip the dev services container and use an Ollama you manage yourself (local 
 [source,shell]
 ----
 ollama serve &
+until ollama list >/dev/null 2>&1; do sleep 1; done
 ollama pull qwen3:1.7b
 # or in a container:
 # podman run -d --name ollama -p 11434:11434 docker.io/ollama/ollama
