@@ -1,0 +1,1 @@
+The `ai-guardrail` component registers Camel routes as guardrails by tag. An AI framework adapter runs them, such as `CamelRouteInputGuardrail` and `CamelRouteOutputGuardrail` of `camel-langchain4j-core`.
