@@ -21,10 +21,13 @@ package org.apache.camel.quarkus.component.ai.guardrail.it;
  */
 public final class GuardrailTags {
 
-    /** Tag of the input and output routes that guard the support questions and answers. */
+    /**
+     * Tag of the input and output routes that guard the support questions and answers. Used by
+     * {@link SupportAiService} and {@link InheritingMethodGuardedAiService}.
+     */
     public static final String SUPPORT = "support";
 
-    /** No route has this tag: running it fails closed (fatal). */
+    /** No route has this tag: running it fails closed (fatal). Used by {@link NoRoutesAiService}. */
     public static final String NO_ROUTES = "no-routes";
 
     private GuardrailTags() {
