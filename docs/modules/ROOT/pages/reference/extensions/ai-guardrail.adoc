@@ -48,3 +48,43 @@ endif::[]
 == Usage
 The `ai-guardrail` component registers Camel routes as guardrails by tag. An AI framework adapter runs them, such as `CamelRouteInputGuardrail` and `CamelRouteOutputGuardrail` of `camel-langchain4j-core`.
 
+[id="extensions-ai-guardrail-usage-guardrail-routes-for-quarkus-langchain4j-ai-services"]
+=== Guardrail routes for Quarkus LangChain4j AI services
+
+With Quarkus LangChain4j, `@CamelGuardrails("<tag>")` selects the guardrail routes of a `@RegisterAiService` interface.
+`CamelInputGuardrail` and `CamelOutputGuardrail` run the `input` and `output` routes of that tag. Attach them with
+`@InputGuardrails` / `@OutputGuardrails`, on the interface or on a method:
+
+[source,java]
+----
+@RegisterAiService
+@CamelGuardrails("support")
+@InputGuardrails(CamelInputGuardrail.class)
+@OutputGuardrails(CamelOutputGuardrail.class)
+public interface Assistant {
+    String chat(String question);
+}
+----
+
+[source,java]
+----
+from("ai-guardrail:no-ssn?type=input&tags=support")
+    .choice()
+        .when(body().regex("(?s).*\\b\\d{3}-\\d{2}-\\d{4}\\b.*"))
+            .setHeader("CamelAiGuardrailOutcome", constant("failure"))
+            .setHeader("CamelAiGuardrailMessage", constant("SSN is not allowed"))
+        .otherwise()
+            .setHeader("CamelAiGuardrailOutcome", constant("success"))
+    .end();
+----
+
+The build fails when:
+
+* the tag is blank;
+* `@CamelGuardrails` is not on a `@RegisterAiService` interface;
+* `@CamelGuardrails` is used without `CamelInputGuardrail` or `CamelOutputGuardrail`;
+* `CamelInputGuardrail` or `CamelOutputGuardrail` is used on an AI service without `@CamelGuardrails`.
+
+A tag with no route of the guardrail type is not checked at build time, as routes may be added at runtime: each call
+fails closed (fatal). Attach only the guardrail types the tag has routes for.
+

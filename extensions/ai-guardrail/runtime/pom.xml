@@ -47,6 +47,11 @@
             <groupId>org.apache.camel</groupId>
             <artifactId>camel-ai-guardrail</artifactId>
         </dependency>
+        <!-- CamelRouteInputGuardrail and CamelRouteOutputGuardrail, run by the @CamelGuardrails beans -->
+        <dependency>
+            <groupId>org.apache.camel</groupId>
+            <artifactId>camel-langchain4j-core</artifactId>
+        </dependency>
     </dependencies>
 
     <build>
