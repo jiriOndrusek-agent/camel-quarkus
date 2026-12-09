@@ -34,8 +34,8 @@
 
     <properties>
         <quarkus.metadata.status>preview</quarkus.metadata.status>
-        <camel.quarkus.jvmSince>4.0.0</camel.quarkus.jvmSince>
-        <camel.quarkus.nativeSince>4.0.0</camel.quarkus.nativeSince>
+        <camel.quarkus.jvmSince>4.1.0</camel.quarkus.jvmSince>
+        <camel.quarkus.nativeSince>4.1.0</camel.quarkus.nativeSince>
     </properties>
 
     <dependencies>
