@@ -1,0 +1,15 @@
+== Camel Quarkus AI Guardrail Integration Tests
+
+`AiGuardrailOllamaTest` calls a `@CamelGuardrails` AI service backed by an Ollama chat model (`orca-mini`).
+By default, WireMock plays back the recorded Ollama answers from `src/test/resources/mappings/ai-guardrail`.
+
+To run against a real Ollama with the `orca-mini` model pulled:
+
+[source,shell]
+----
+export LANGCHAIN4J_OLLAMA_BASE_URL=http://localhost:11434
+./mvnw clean verify -pl integration-tests/ai-guardrail
+----
+
+To update the recordings, remove the files from `src/test/resources/mappings/ai-guardrail`, then run the tests with
+`LANGCHAIN4J_OLLAMA_BASE_URL` and the system property `-Dwiremock.record=true` (or the environment variable `WIREMOCK_RECORD=true`).

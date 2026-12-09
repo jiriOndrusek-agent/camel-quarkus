@@ -51,6 +51,9 @@ public class AiGuardrailResource {
     @Inject
     InheritingAssistant inheritingAssistant;
 
+    @Inject
+    OllamaAssistant ollamaAssistant;
+
     /**
      * Runs the guardrail routes of the tags, as an AI framework adapter does, and returns the result as
      * {@code <kind>:<text>}.
@@ -82,6 +85,7 @@ public class AiGuardrailResource {
             String answer = switch (name) {
             case "billing" -> billingAssistant.chat(question);
             case "inheriting" -> inheritingAssistant.chat(question);
+            case "ollama" -> ollamaAssistant.chat(question);
             default -> supportAssistant.chat(question);
             };
             return Response.ok(answer).build();

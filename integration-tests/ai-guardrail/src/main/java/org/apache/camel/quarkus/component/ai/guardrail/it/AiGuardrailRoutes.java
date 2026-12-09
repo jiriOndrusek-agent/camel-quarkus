@@ -53,5 +53,24 @@ public class AiGuardrailRoutes extends RouteBuilder {
                 .otherwise()
                 .setHeader(OUTCOME, constant("success"))
                 .end();
+
+        // for OllamaAssistant: a forbidden prompt never reaches the model, the city in the answer is masked
+        from("ai-guardrail:ollama-input?type=input&tags=ollama")
+                .choice()
+                .when(body().contains("forbidden"))
+                .setHeader(OUTCOME, constant("failure"))
+                .setHeader(MESSAGE, constant("Forbidden prompt"))
+                .otherwise()
+                .setHeader(OUTCOME, constant("success"))
+                .end();
+
+        from("ai-guardrail:ollama-output?type=output&tags=ollama")
+                .choice()
+                .when(body().regex("(?is).*paris.*"))
+                .transform(body().regexReplaceAll("(?i)paris", "[city]"))
+                .setHeader(OUTCOME, constant("rewrite"))
+                .otherwise()
+                .setHeader(OUTCOME, constant("success"))
+                .end();
     }
 }
