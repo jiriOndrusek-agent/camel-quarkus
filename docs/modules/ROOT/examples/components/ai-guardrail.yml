@@ -5,8 +5,8 @@ cqArtifactIdBase: ai-guardrail
 cqNativeSupported: true
 cqStatus: Stable
 cqDeprecated: false
-cqJvmSince: 4.0.0
-cqNativeSince: 4.0.0
+cqJvmSince: 4.1.0
+cqNativeSince: 4.1.0
 cqCamelPartName: ai-guardrail
 cqCamelPartTitle: AI Guardrail
 cqCamelPartDescription: A Camel route that checks the user text before it reaches an AI model, or the answer of the model.
