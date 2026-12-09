@@ -23,6 +23,7 @@ import static org.apache.camel.component.ai.guardrail.AiGuardrailConstants.OUTCO
 import static org.apache.camel.component.ai.guardrail.AiGuardrailConstants.OUTCOME_FAILURE;
 import static org.apache.camel.component.ai.guardrail.AiGuardrailConstants.OUTCOME_REWRITE;
 import static org.apache.camel.component.ai.guardrail.AiGuardrailConstants.OUTCOME_SUCCESS;
+import static org.apache.camel.quarkus.component.ai.guardrail.it.GuardrailTags.OLLAMA;
 import static org.apache.camel.quarkus.component.ai.guardrail.it.GuardrailTags.SUPPORT;
 
 /**
@@ -33,6 +34,7 @@ public class AiGuardrailRoutes extends RouteBuilder {
 
     static final String SSN_REJECTED = "SSN is not allowed";
     static final String ANSWER_REJECTED = "Answer rejected";
+    static final String FORBIDDEN_PROMPT_REJECTED = "Forbidden prompt";
 
     @Override
     public void configure() {
@@ -61,6 +63,26 @@ public class AiGuardrailRoutes extends RouteBuilder {
                 .when(body().contains("reject"))
                 .setHeader(OUTCOME, constant(OUTCOME_FAILURE))
                 .setHeader(MESSAGE, constant(ANSWER_REJECTED))
+                .otherwise()
+                .setHeader(OUTCOME, constant(OUTCOME_SUCCESS))
+                .end();
+
+        // for OllamaAiService, input: a question containing "forbidden" never reaches the model
+        from("ai-guardrail:reject-forbidden?type=input&tags=" + OLLAMA)
+                .choice()
+                .when(body().contains("forbidden"))
+                .setHeader(OUTCOME, constant(OUTCOME_FAILURE))
+                .setHeader(MESSAGE, constant(FORBIDDEN_PROMPT_REJECTED))
+                .otherwise()
+                .setHeader(OUTCOME, constant(OUTCOME_SUCCESS))
+                .end();
+
+        // for OllamaAiService, output: "Paris" in the answer is masked as "[city]"
+        from("ai-guardrail:mask-city?type=output&tags=" + OLLAMA)
+                .choice()
+                .when(body().regex("(?is).*paris.*"))
+                .transform(body().regexReplaceAll("(?i)paris", "[city]"))
+                .setHeader(OUTCOME, constant(OUTCOME_REWRITE))
                 .otherwise()
                 .setHeader(OUTCOME, constant(OUTCOME_SUCCESS))
                 .end();

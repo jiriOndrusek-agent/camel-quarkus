@@ -56,6 +56,9 @@ public class AiGuardrailResource {
     @Inject
     InheritingMethodGuardedAiService inheritingMethodGuardedAiService;
 
+    @Inject
+    OllamaAiService ollamaAiService;
+
     /**
      * Runs the guardrail routes of the type ({@code input} or {@code output}) and tags on the text, as an AI framework
      * adapter does. Returns {@code <outcome>} or {@code <outcome>:<rewritten text or message>}.
@@ -89,6 +92,7 @@ public class AiGuardrailResource {
             case "SupportAiService" -> supportAiService.chat(question);
             case "NoRoutesAiService" -> noRoutesAiService.chat(question);
             case "InheritingMethodGuardedAiService" -> inheritingMethodGuardedAiService.chat(question);
+            case "OllamaAiService" -> ollamaAiService.chat(question);
             default -> throw new NotFoundException("Unknown AI service " + name);
             };
             return Response.ok(answer).build();

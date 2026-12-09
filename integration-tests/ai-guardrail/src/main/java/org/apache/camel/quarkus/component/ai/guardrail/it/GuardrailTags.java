@@ -30,6 +30,9 @@ public final class GuardrailTags {
     /** No route has this tag: running it fails closed (fatal). Used by {@link NoRoutesAiService}. */
     public static final String NO_ROUTES = "no-routes";
 
+    /** Tag of the routes of {@link OllamaAiService}: reject a forbidden question, mask a city in the answer. */
+    public static final String OLLAMA = "ollama";
+
     private GuardrailTags() {
     }
 }
