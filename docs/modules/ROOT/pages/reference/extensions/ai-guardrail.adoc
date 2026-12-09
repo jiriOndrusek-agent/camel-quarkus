@@ -9,12 +9,12 @@
 :cq-status-deprecation: Preview
 :cq-description: A Camel route that checks the user text before it reaches an AI model, or the answer of the model.
 :cq-deprecated: false
-:cq-jvm-since: 4.0.0
-:cq-native-since: 4.0.0
+:cq-jvm-since: 4.1.0
+:cq-native-since: 4.1.0
 
 ifeval::[{doc-show-badges} == true]
 [.badges]
-[.badge-key]##JVM since##[.badge-supported]##4.0.0## [.badge-key]##Native since##[.badge-supported]##4.0.0##
+[.badge-key]##JVM since##[.badge-supported]##4.1.0## [.badge-key]##Native since##[.badge-supported]##4.1.0##
 endif::[]
 
 A Camel route that checks the user text before it reaches an AI model, or the answer of the model.
