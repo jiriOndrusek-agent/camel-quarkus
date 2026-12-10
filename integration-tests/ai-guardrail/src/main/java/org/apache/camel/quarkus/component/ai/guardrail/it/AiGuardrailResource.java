@@ -31,6 +31,8 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import org.apache.camel.CamelContext;
+import org.apache.camel.CamelExecutionException;
+import org.apache.camel.ProducerTemplate;
 import org.apache.camel.component.ai.guardrail.AiGuardrailExecutor;
 import org.apache.camel.component.ai.guardrail.AiGuardrailRequest;
 import org.apache.camel.component.ai.guardrail.AiGuardrailResult;
@@ -59,6 +61,9 @@ public class AiGuardrailResource {
     @Inject
     OllamaAiService ollamaAiService;
 
+    @Inject
+    ProducerTemplate producerTemplate;
+
     /**
      * Runs the guardrail routes of the type ({@code input} or {@code output}) and tags on the text, as an AI framework
      * adapter does. Returns {@code <outcome>} or {@code <outcome>:<rewritten text or message>}.
@@ -75,6 +80,9 @@ public class AiGuardrailResource {
         case AiGuardrailResult.Rewrite rewrite -> "rewrite:" + rewrite.text();
         case AiGuardrailResult.Failure failure -> "failure:" + failure.message();
         case AiGuardrailResult.Fatal fatal -> "fatal:" + fatal.message();
+        case AiGuardrailResult.Retry retry -> retry.reprompt() != null
+                ? "reprompt:" + retry.reprompt()
+                : "retry:" + retry.message();
         };
     }
 
@@ -98,6 +106,23 @@ public class AiGuardrailResource {
             return Response.ok(answer).build();
         } catch (GuardrailException e) {
             return Response.status(Response.Status.BAD_REQUEST).entity(e.getMessage()).build();
+        }
+    }
+
+    /**
+     * Sends the question to the {@code langchain4j-agent} route {@code direct:<route>} (see {@link AiGuardrailRoutes}).
+     * An error of the route is a 500 with {@code <exception simple name>: <message>}.
+     */
+    @Path("/agent/{route}")
+    @POST
+    @Consumes(MediaType.TEXT_PLAIN)
+    @Produces(MediaType.TEXT_PLAIN)
+    public Response callAgent(@PathParam("route") String route, String question) {
+        try {
+            return Response.ok(producerTemplate.requestBody("direct:" + route, question, String.class)).build();
+        } catch (CamelExecutionException e) {
+            Throwable cause = e.getCause();
+            return Response.serverError().entity(cause.getClass().getSimpleName() + ": " + cause.getMessage()).build();
         }
     }
 
