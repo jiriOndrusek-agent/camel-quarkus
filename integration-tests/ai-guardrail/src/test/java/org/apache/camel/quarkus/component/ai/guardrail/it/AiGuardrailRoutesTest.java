@@ -23,8 +23,13 @@ import io.restassured.response.ValidatableResponse;
 import org.junit.jupiter.api.Test;
 
 import static org.apache.camel.quarkus.component.ai.guardrail.it.AiGuardrailRoutes.ANSWER_REJECTED;
+import static org.apache.camel.quarkus.component.ai.guardrail.it.AiGuardrailRoutes.NEEDS_REPROMPT;
+import static org.apache.camel.quarkus.component.ai.guardrail.it.AiGuardrailRoutes.NEEDS_RETRY;
+import static org.apache.camel.quarkus.component.ai.guardrail.it.AiGuardrailRoutes.REPROMPT_TEXT;
+import static org.apache.camel.quarkus.component.ai.guardrail.it.AiGuardrailRoutes.RETRY_MESSAGE;
 import static org.apache.camel.quarkus.component.ai.guardrail.it.AiGuardrailRoutes.SSN_REJECTED;
 import static org.apache.camel.quarkus.component.ai.guardrail.it.GuardrailTags.NO_ROUTES;
+import static org.apache.camel.quarkus.component.ai.guardrail.it.GuardrailTags.RETRY;
 import static org.apache.camel.quarkus.component.ai.guardrail.it.GuardrailTags.SUPPORT;
 import static org.hamcrest.Matchers.is;
 
@@ -63,6 +68,16 @@ class AiGuardrailRoutesTest {
     @Test
     void outputContainingRejectIsRejected() {
         runRoutes("output", SUPPORT, "reject this").body(is("failure:" + ANSWER_REJECTED));
+    }
+
+    @Test
+    void outputNeedingRetryGetsRetry() {
+        runRoutes("output", RETRY, "answer " + NEEDS_RETRY).body(is("retry:" + RETRY_MESSAGE));
+    }
+
+    @Test
+    void outputNeedingRepromptGetsRepromptText() {
+        runRoutes("output", RETRY, "answer " + NEEDS_REPROMPT).body(is("reprompt:" + REPROMPT_TEXT));
     }
 
     @Test
