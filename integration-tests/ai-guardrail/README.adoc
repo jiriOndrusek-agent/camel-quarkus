@@ -3,8 +3,8 @@
 === Scenarios
 
 Guardrail routes are in `AiGuardrailRoutes`, tags in `GuardrailTags`. A route decides by setting the
-`CamelAiGuardrailOutcome` header: `success`, `rewrite` (the new body replaces the text) or `failure` (with
-`CamelAiGuardrailMessage`).
+`CamelAiGuardrailOutcome` header: `success`, `rewrite` (the new body replaces the text), `failure` (with
+`CamelAiGuardrailMessage`) or `reprompt` (with `CamelAiGuardrailReprompt`).
 
 [cols="1,2,2,3",options="header"]
 |===
@@ -34,6 +34,11 @@ Guardrail routes are in `AiGuardrailRoutes`, tags in `GuardrailTags`. A route de
 | `reject-forbidden` (input), `mask-city` (output)
 | `OllamaAiService` (Ollama `orca-mini`)
 | `AiGuardrailOllamaTest`: forbidden question never reaches the model, `Paris` masked as `[city]`, plain question passes
+
+| `brief`
+| `reprompt-until-brief` (output)
+| `RepromptAiService` (echo model, default `maxRetries`)
+| `AiGuardrailAiServiceTest`: a reprompted answer passes after 2 model calls; `always-reprompt` fails after 3
 |===
 
 === Ollama

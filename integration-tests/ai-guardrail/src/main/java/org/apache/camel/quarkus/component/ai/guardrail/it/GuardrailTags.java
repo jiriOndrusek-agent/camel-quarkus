@@ -33,6 +33,9 @@ public final class GuardrailTags {
     /** Tag of the routes of {@link OllamaAiService}: reject a forbidden question, mask a city in the answer. */
     public static final String OLLAMA = "ollama";
 
+    /** Tag of the output route that reprompts the model until the answer is brief. Used by {@link RepromptAiService}. */
+    public static final String BRIEF = "brief";
+
     private GuardrailTags() {
     }
 }
