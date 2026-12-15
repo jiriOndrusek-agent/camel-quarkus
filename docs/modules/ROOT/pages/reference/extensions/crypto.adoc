@@ -77,6 +77,32 @@ Alternatively, you can add a different FIPS compliant provider and register it v
 
 Refer to the https://quarkus.io/guides/security-customization#bouncy-castle-fips[Quarkus Security guide] for more information.
 
+[id="extensions-crypto-usage-preparing-a-keystore-for-fips"]
+==== Preparing a keystore for FIPS
+
+A FIPS provider cannot read a keystore protected with legacy algorithms, such as the `RC2` or `3DES` default of older `openssl` versions.
+
+Create a `PKCS12` keystore protected with `AES-256` instead.
+`BCFIPS` and the `SunPKCS11` FIPS provider of Red Hat JDKs can read it.
+
+[source,shell]
+----
+openssl req -x509 -newkey rsa:2048 -noenc -keyout my.key -out my.crt -days 365 -subj "/CN=my-app"
+openssl pkcs12 -export -in my.crt -inkey my.key -name my-app -out keystore.p12 \
+    -passout pass:changeit -keypbe aes-256-cbc -certpbe aes-256-cbc
+keytool -list -keystore keystore.p12 -storetype PKCS12 -storepass changeit
+----
+
+With `BCFIPS`, you can also convert it to the `BCFKS` keystore type:
+
+[source,shell]
+----
+keytool -importkeystore -srckeystore keystore.p12 -srcstoretype PKCS12 -srcstorepass changeit \
+    -destkeystore keystore.bcfks -deststoretype BCFKS -deststorepass changeit \
+    -providername BCFIPS -providerclass org.bouncycastle.jcajce.provider.BouncyCastleFipsProvider \
+    -providerpath bc-fips.jar
+----
+
 
 [id="extensions-crypto-ssl-in-native-mode"]
 == SSL in native mode
