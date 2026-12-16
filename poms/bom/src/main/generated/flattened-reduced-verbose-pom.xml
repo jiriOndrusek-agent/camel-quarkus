@@ -274,6 +274,11 @@
       </dependency>
       <dependency>
         <groupId>com.azure</groupId>
+        <artifactId>azure-messaging-eventgrid</artifactId>
+        <version>4.31.4</version>
+      </dependency>
+      <dependency>
+        <groupId>com.azure</groupId>
         <artifactId>azure-messaging-eventhubs</artifactId>
         <version>5.21.2</version>
       </dependency>
@@ -2038,6 +2043,17 @@
       <dependency>
         <groupId>org.apache.camel</groupId>
         <artifactId>camel-azure-cosmosdb</artifactId>
+        <version>4.24.0</version>
+        <exclusions>
+          <exclusion>
+            <groupId>com.azure</groupId>
+            <artifactId>azure-core-http-netty</artifactId>
+          </exclusion>
+        </exclusions>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.camel</groupId>
+        <artifactId>camel-azure-eventgrid</artifactId>
         <version>4.24.0</version>
         <exclusions>
           <exclusion>
@@ -5262,6 +5278,16 @@
       <dependency>
         <groupId>org.apache.camel.quarkus</groupId>
         <artifactId>camel-quarkus-azure-cosmosdb-deployment</artifactId>
+        <version>4.1.0-SNAPSHOT</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.camel.quarkus</groupId>
+        <artifactId>camel-quarkus-azure-eventgrid</artifactId>
+        <version>4.1.0-SNAPSHOT</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.camel.quarkus</groupId>
+        <artifactId>camel-quarkus-azure-eventgrid-deployment</artifactId>
         <version>4.1.0-SNAPSHOT</version>
       </dependency>
       <dependency>

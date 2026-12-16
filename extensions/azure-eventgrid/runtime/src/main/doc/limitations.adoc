@@ -1,0 +1,6 @@
+Requires Camel 4.24.0 or later. In older Camel versions every send fails with a `NullPointerException` (https://issues.apache.org/jira/browse/CAMEL-26299[CAMEL-26299]).
+
+Known issues of the Camel component (https://issues.apache.org/jira/browse/CAMEL-27737[CAMEL-27737]):
+
+* With a `List` body and the `CamelAzureEventGridId` header set, all events of the batch get the same id.
+* An explicit `credentialType` is overridden when `accessKey`, `azureKeyCredential` or `tokenCredential` is also set.
