@@ -8,6 +8,9 @@ By default the integration tests are run against local containers:
 * `azure-eventhubs` against the Azure Event Hubs emulator, started by `AzureStorageTestResource` for modules
   setting `azure.eventhubs.emulator.enabled = true` in their `application.properties`
 * `azure-servicebus` against the Azure Service Bus emulator and the SQL Server container it requires
+* `azure-eventgrid` against an Event Grid topic of Floci AZ (`floci-az.container.image`), which delivers the
+  events to a webhook of the application. The tests are skipped with `CAMEL_QUARKUS_START_MOCK_BACKEND=false`, as a
+  remote topic cannot reach the local webhook
 
 The following have no local emulator and are skipped unless real credentials are exported:
 

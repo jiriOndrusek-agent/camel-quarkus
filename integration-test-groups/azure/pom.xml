@@ -37,6 +37,7 @@
 
     <modules>
         <!-- extensions a..z; do not remove this comment, it is important when sorting via  mvn process-resources -Pformat -->
+        <module>azure-eventgrid</module>
         <module>azure-eventhubs</module>
         <module>azure-key-vault</module>
         <module>azure-servicebus</module>
