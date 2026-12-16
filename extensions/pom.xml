@@ -48,6 +48,7 @@
         <module>avro</module>
         <module>aws-bedrock</module>
         <module>aws-cloudtrail</module>
+        <module>aws-parameter-store</module>
         <module>aws-secrets-manager</module>
         <module>aws2-athena</module>
         <module>aws2-cw</module>

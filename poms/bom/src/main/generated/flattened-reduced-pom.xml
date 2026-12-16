@@ -1690,6 +1690,21 @@
       </dependency>
       <dependency>
         <groupId>org.apache.camel</groupId>
+        <artifactId>camel-aws-parameter-store</artifactId>
+        <version>4.24.0</version>
+        <exclusions>
+          <exclusion>
+            <groupId>commons-logging</groupId>
+            <artifactId>commons-logging</artifactId>
+          </exclusion>
+          <exclusion>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>apache-client</artifactId>
+          </exclusion>
+        </exclusions>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.camel</groupId>
         <artifactId>camel-aws-secrets-manager</artifactId>
         <version>4.24.0</version>
         <exclusions>
@@ -5052,6 +5067,16 @@
       <dependency>
         <groupId>org.apache.camel.quarkus</groupId>
         <artifactId>camel-quarkus-aws-cloudtrail-deployment</artifactId>
+        <version>4.1.0-SNAPSHOT</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.camel.quarkus</groupId>
+        <artifactId>camel-quarkus-aws-parameter-store</artifactId>
+        <version>4.1.0-SNAPSHOT</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.camel.quarkus</groupId>
+        <artifactId>camel-quarkus-aws-parameter-store-deployment</artifactId>
         <version>4.1.0-SNAPSHOT</version>
       </dependency>
       <dependency>
@@ -10063,6 +10088,11 @@
       <dependency>
         <groupId>software.amazon.awssdk</groupId>
         <artifactId>sqs</artifactId>
+        <version>2.60.1</version>
+      </dependency>
+      <dependency>
+        <groupId>software.amazon.awssdk</groupId>
+        <artifactId>ssm</artifactId>
         <version>2.60.1</version>
       </dependency>
       <dependency>

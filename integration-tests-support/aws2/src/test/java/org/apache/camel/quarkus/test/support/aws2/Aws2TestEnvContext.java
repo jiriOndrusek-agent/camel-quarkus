@@ -246,6 +246,8 @@ public class Aws2TestEnvContext {
             return "camel.component.aws2-cw";
         case SECRETSMANAGER:
             return "camel.component.aws-secrets-manager";
+        case SSM:
+            return "camel.component.aws-parameter-store";
         default:
             return "camel.component.aws2-" + service.name().toLowerCase(Locale.ROOT);
         }
