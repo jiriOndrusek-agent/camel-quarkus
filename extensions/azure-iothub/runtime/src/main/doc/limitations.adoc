@@ -1,0 +1,4 @@
+=== Only `MQTT_WS` is tested
+
+Only the `MQTT_WS` protocol is tested, in JVM and native mode. It sends telemetry and device twin reported properties.
+The default `MQTT` protocol, `AMQPS`, `AMQPS_WS` and `HTTPS` are not tested.
