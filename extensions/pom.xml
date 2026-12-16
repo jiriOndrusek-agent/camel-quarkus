@@ -69,6 +69,7 @@
         <module>aws2-sts</module>
         <module>aws2-translate</module>
         <module>azure-eventhubs</module>
+        <module>azure-iothub</module>
         <module>azure-key-vault</module>
         <module>azure-servicebus</module>
         <module>azure-storage-blob</module>

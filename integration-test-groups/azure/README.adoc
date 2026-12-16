@@ -8,6 +8,8 @@ By default the integration tests are run against local containers:
 * `azure-eventhubs` against the Azure Event Hubs emulator, started by `AzureStorageTestResource` for modules
   setting `azure.eventhubs.emulator.enabled = true` in their `application.properties`
 * `azure-servicebus` against the Azure Service Bus emulator and the SQL Server container it requires
+* `azure-iothub` against Mosquitto as a fake IoT Hub: the device client connects over `MQTT_WS` to its
+  `GatewayHostName`, and the application answers the device twin requests on the broker
 
 The following have no local emulator and are skipped unless real credentials are exported:
 
