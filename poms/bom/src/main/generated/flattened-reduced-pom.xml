@@ -4116,6 +4116,11 @@
       </dependency>
       <dependency>
         <groupId>org.apache.camel</groupId>
+        <artifactId>camel-protobuf-schema</artifactId>
+        <version>4.24.0</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.camel</groupId>
         <artifactId>camel-pubnub</artifactId>
         <version>4.24.0</version>
       </dependency>
@@ -7447,6 +7452,16 @@
       <dependency>
         <groupId>org.apache.camel.quarkus</groupId>
         <artifactId>camel-quarkus-protobuf-deployment</artifactId>
+        <version>4.1.0-SNAPSHOT</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.camel.quarkus</groupId>
+        <artifactId>camel-quarkus-protobuf-schema</artifactId>
+        <version>4.1.0-SNAPSHOT</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.camel.quarkus</groupId>
+        <artifactId>camel-quarkus-protobuf-schema-deployment</artifactId>
         <version>4.1.0-SNAPSHOT</version>
       </dependency>
       <dependency>

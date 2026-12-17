@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package shop;
+
+import "google/protobuf/timestamp.proto";
+
+message Order {
+  string id = 1;
+  int32 quantity = 2;
+  google.protobuf.Timestamp created = 3;
+}

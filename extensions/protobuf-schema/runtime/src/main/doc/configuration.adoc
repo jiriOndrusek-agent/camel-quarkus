@@ -1,0 +1,13 @@
+The `schema` option of the protobuf data format typically loads the `.proto` file from the classpath, such as `classpath:order.proto`.
+To make it work also in native mode, you need to explicitly embed the schema in the native executable
+by using the `quarkus.native.resources.includes` property:
+
+[source,properties]
+----
+quarkus.native.resources.includes = order.proto
+----
+
+The well-known types that a schema may import (such as `google/protobuf/timestamp.proto`) are embedded by the extension.
+Imports of other `.proto` files are not supported.
+
+More information about selecting resources for inclusion in the native executable can be found at xref:user-guide/native-mode.adoc#embedding-resource-in-native-executable[Embedding resource in native executable].

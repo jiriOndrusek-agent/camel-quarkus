@@ -53,6 +53,7 @@ group-02:
   - oaipmh
   - ocsf
   - protobuf
+  - protobuf-schema
   - pubnub
   - smallrye-reactive-messaging
   - sql
