@@ -310,6 +310,7 @@
 *** xref:reference/extensions/swift.adoc[SWIFT]
 *** xref:reference/extensions/saga.adoc[Saga]
 *** xref:reference/extensions/salesforce.adoc[Salesforce]
+*** xref:reference/extensions/sanitizer.adoc[Sanitizer]
 *** xref:reference/extensions/scheduler.adoc[Scheduler]
 *** xref:reference/extensions/schematron.adoc[Schematron]
 *** xref:reference/extensions/servicenow.adoc[ServiceNow]
