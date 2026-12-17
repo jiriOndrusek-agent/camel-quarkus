@@ -81,6 +81,7 @@
         <module>quickfix</module>
         <module>redis</module>
         <module>robotframework</module>
+        <module>sanitizer</module>
         <module>schematron</module>
         <module>smooks</module>
         <module>smpp</module>
