@@ -14,25 +14,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.apache.camel.quarkus.component.langchain4j.content.retriever.deployment;
+package org.apache.camel.quarkus.component.protobuf.schema.it;
 
-import java.util.Set;
+import io.quarkus.test.junit.QuarkusIntegrationTest;
 
-import io.quarkus.builder.item.SimpleBuildItem;
+@QuarkusIntegrationTest
+class ProtobufSchemaIT extends ProtobufSchemaTest {
 
-/**
- * The classes declaring a valid {@code @Retriever} method, whose bean resolution is checked once ArC has discovered
- * the beans.
- */
-public final class CamelRetrieverDeclaringClassesBuildItem extends SimpleBuildItem {
-
-    private final Set<String> declaringClasses;
-
-    public CamelRetrieverDeclaringClassesBuildItem(Set<String> declaringClasses) {
-        this.declaringClasses = Set.copyOf(declaringClasses);
-    }
-
-    public Set<String> getDeclaringClasses() {
-        return declaringClasses;
-    }
 }

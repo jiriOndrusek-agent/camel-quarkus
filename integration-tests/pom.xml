@@ -223,6 +223,7 @@
         <module>platform-http-proxy</module>
         <module>pqc</module>
         <module>protobuf</module>
+        <module>protobuf-schema</module>
         <module>pubnub</module>
         <module>qdrant</module>
         <module>quartz</module>

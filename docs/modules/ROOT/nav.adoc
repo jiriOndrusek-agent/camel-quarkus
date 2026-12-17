@@ -283,6 +283,7 @@
 *** xref:reference/extensions/printer.adoc[Printer]
 *** xref:reference/extensions/protobuf.adoc[Protobuf]
 *** xref:reference/extensions/jackson-protobuf.adoc[Protobuf Jackson]
+*** xref:reference/extensions/protobuf-schema.adoc[Protobuf Schema]
 *** xref:reference/extensions/pubnub.adoc[PubNub]
 *** xref:reference/extensions/pulsar.adoc[Pulsar]
 *** xref:reference/extensions/python.adoc[Python]
