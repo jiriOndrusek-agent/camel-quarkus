@@ -1,8 +1,8 @@
 === FIPS
 
-When running the `crypto` extension on a FIPS enabled system, a FIPS-compliant Java Security Provider (such as `BCFIPS`) has to be used.
+On a FIPS enabled system, use a FIPS validated security provider: the JDK in FIPS mode (no extra dependency) or Bouncy Castle FIPS (`BCFIPS`). See the xref:user-guide/fips.adoc[FIPS user guide].
 
-In the case of `BCFIPS`, add dependencies `bc-fips` and `quarkus-security` to your application.
+For `BCFIPS`, add the `bc-fips` and `quarkus-security` dependencies to your application.
 
 [source,xml]
 ----
